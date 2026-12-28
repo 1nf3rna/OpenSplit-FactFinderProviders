@@ -15,77 +15,54 @@ addrs = {
     NormalEnd = 0x4,
 }
 
-state = {
-    started = false,
-    level = 0x0,
-    mode = 0x0,
+-- Alternate paths lead to the same split. Fork and boss rooms don't
+-- change progress, even if the player returns to a previous room.
+local levels = {
+    [addrs.Start] = 1,
+    [addrs.OldUnderpass] = 2, [addrs.TunnelofIce] = 2,
+    [addrs.CorridorofDisorder] = 3, [addrs.PathoftheCrystal] = 3,
+    [addrs.Ruins] = 4, [addrs.UndergroundStream] = 4,
+    [addrs.L_Graves] = 5,
+    [addrs.R_Graves] = 6,
+    [addrs.RoomofMagma] = 7,
 }
 
+state = { started = false, level = 0, mode = 0 }
+local initialized = false
+local atStart = false
+
 function onTick()
-    updateState()
-    if not state.started then
-        checkStart()
-    end
-    if state.started then
-        checkReset()
-    end
-    checkStage()
-end
-
-function checkStage()
-    -- Stage 1
-    if stage == addrs.OldUnderpass or stage == addrs.TunnelofIce then
-        split()
+    -- FactFinder calls onTick once with zero defaults before publishing RAM.
+    if not initialized then
+        initialized = true
         return
     end
-    -- Stage 2
-    if stage == addrs.CorridorofDisorder or stage == addrs.PathoftheCrystal then
-        split()
-        return
-    end
-    -- Stage 3
-    if stage == addrs.Ruins or stage == addrs.UndergroundStream then
-        split()
-        return
-    end
-    -- Stage 4
-    if stage == addrs.L_Graves then
-        split()
-        return
-    end
-    -- Stage 5
-    if stage == addrs.R_Graves then
-        split()
-        return
-    end
-    -- Stage 6
-    if stage == addrs.RoomofMagma then
-        split()
-        return
-    end
-    -- Final Boss
-    if mode == addrs.NormalEnd then
-        split()
-        return
-    end
-end
-
-function checkStart()
-    if stage == Start then
-        split()
-        state.started = true
-    end
-end
-
-function checkReset()
-    if level == 0 and world == 0 then
-        reset()
-        state.started = false
-        return
-    end
-end
-
-function updateState()
-    state.level = level
     state.mode = mode
+    local wasAtStart = atStart
+    atStart = stage == addrs.Start and (mode == addrs.Normal or mode == addrs.Hard)
+    if mode == addrs.NormalEnd then
+        if state.started then
+            state.started = false
+            split()
+        end
+        return
+    end
+    if atStart and not wasAtStart then
+        if state.started and state.level > 1 then
+            reset()
+            state.started = false
+            state.level = 0
+        elseif not state.started then
+            state.started = true
+            state.level = 1
+            split()
+        end
+        return
+    end
+
+    local level = levels[stage]
+    if state.started and level and level > state.level then
+        state.level = level
+        split()
+    end
 end

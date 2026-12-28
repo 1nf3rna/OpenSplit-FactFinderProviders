@@ -1,0 +1,99 @@
+Name: Hammerwatch Any% (Proton)
+Platform: PC
+ReadInterval: 8
+ProcessName: Hammerwatch.exe
+PointerSize: 4
+
+# Hammerwatch 1.32, GE-Proton10-34 (Wine Mono x86).
+# GameBase::.ctor stores this in GameBase.Instance before setting Width and Height.
+# The immediate is the static slot. Follow it again each tick (first offset 0).
+pattern: "B8 ?? ?? ?? ?? 89 18 8B 45 0C 89 43 50 8B 45 10 89 43 54"
+offset: 1
+deref: true
+Watches:
+  # GamePlayers.Count counts non-null entries in a fixed four-element array.
+  - {name: player1, type: Bool, size: 4, offsets: [0, 0x3C, 8, 0x10]}
+  - {name: player2, type: Bool, size: 4, offsets: [0, 0x3C, 8, 0x14]}
+  - {name: player3, type: Bool, size: 4, offsets: [0, 0x3C, 8, 0x18]}
+  - {name: player4, type: Bool, size: 4, offsets: [0, 0x3C, 8, 0x1C]}
+  - {name: playerHP, type: I32, offsets: [0, 0x3C, 8, 0x10, 0x3C]}
+  - {name: playerMana, type: I32, offsets: [0, 0x3C, 8, 0x10, 0x44]}
+  - {name: playerDeaths, type: I32, offsets: [0, 0x3C, 8, 0x10, 0x34]}
+  - name: currentLevel
+    type: String
+    offsets: [0, 0x1C, 0x18, 8, 0] # lvlList.CurrentLevel.Id
+
+  # MenuList.menus._items[0] -> vtable -> MonoClass -> name.
+  - name: menuName
+    type: String
+    stringLength: 64
+    offsets: [0, 0x48, 0xC, 8, 0x10, 0, 0, 0x2C, 0]
+  - name: bossHP
+    type: F32
+    when: {menuName: GameHUD}
+    offsets: [0, 0x48, 0xC, 8, 0x10, 0x50]
+  - name: showBossHP
+    type: Bool
+    when: {menuName: GameHUD}
+    offsets: [0, 0x48, 0xC, 8, 0x10, 0x54]
+  - name: endMenuHeader
+    type: String
+    when: {menuName: EndMenu}
+    offsets: [0, 0x48, 0xC, 8, 0x10, 0x14, 0]
+
+  # PlayerInfo and SharedPlayerInfo. Lives may be personal or pooled.
+  - {name: money, type: I32, offsets: [0, 0x3C, 8, 0x10, 0x30]}
+  - {name: personalLives, type: I32, offsets: [0, 0x3C, 8, 0x10, 0x38]}
+  - {name: sharedLives, type: I32, offsets: [0, 0x3C, 8, 0x10, 8, 0x14]}
+  - {name: usesSharedLives, type: Bool, offsets: [0, 0x3C, 8, 0x10, 8, 0x18]}
+  - {name: noLives, type: Bool, offsets: [0, 8, 8]}
+  - {name: infiniteLives, type: Bool, offsets: [0, 8, 0xE]}
+  - {name: bronzeKeys, type: I32, offsets: [0, 0x3C, 8, 0x10, 8, 8, 0x10]}
+  - {name: silverKeys, type: I32, offsets: [0, 0x3C, 8, 0x10, 8, 8, 0x14]}
+  - {name: goldKeys, type: I32, offsets: [0, 0x3C, 8, 0x10, 8, 8, 0x18]}
+  - {name: currentPotion, type: I32, offsets: [0, 0x3C, 8, 0x10, 0x2C]}
+  - {name: vendorCoins, type: I32, offsets: [0, 0x3C, 8, 0x10, 8, 0x10]}
+
+  # PlayerTweakData.activeUpgrades is a List<Upgrade> of inline structs.
+  - {name: classUpgradeCount, type: I32, offsets: [0, 0x3C, 8, 0x10, 0x14, 0x10, 0x10]}
+  - name: classUpgrades
+    type: String
+    offsets: [0, 0x3C, 8, 0x10, 0x14, 0x10, 0]
+    monoList: {stride: 0x20, field: 8} # Upgrade.ID
+
+  # GameBase.world stores the current floor's interactive objects in a tree.
+  # Return each matching WorldDoodad as nodeId=currentState.
+  - &world
+    name: wallSwitches
+    type: String
+    offsets: [0, 0x18, 0]
+    monoTree:
+      className: 0x2C
+      branch: WorldNodeBranch
+      children: 0x24
+      leaf: WorldNodeLeaf
+      items: 0x24
+      object: WorldDoodad
+      producer: 0xC
+      name: 8
+      id: 0x14
+      state: 0x28
+    objectNames: [doodads/special/trigger_button_wall.xml]
+  - <<: *world
+    name: floorSwitches
+    objectNames: [doodads/special/trigger_button_floor.xml]
+  - <<: *world
+    name: bossLockButtons
+    objectNames: [doodads/special/boss_lock_button.xml]
+  - <<: *world
+    name: bossLock1
+    objectNames: [doodads/special/boss_lock_1.xml, doodads/special/boss_lock_1_small.xml]
+  - <<: *world
+    name: bossLock2
+    objectNames: [doodads/special/boss_lock_2.xml, doodads/special/boss_lock_2_small.xml]
+  - <<: *world
+    name: bossLock3
+    objectNames: [doodads/special/boss_lock_3.xml, doodads/special/boss_lock_3_small.xml]
+  - <<: *world
+    name: bossDoorButton
+    objectNames: [doodads/special/boss_door_button.xml]

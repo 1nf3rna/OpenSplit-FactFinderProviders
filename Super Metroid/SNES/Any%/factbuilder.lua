@@ -66,6 +66,8 @@ state = {
     unlockedEquipment2 = 0x0,
     unlockedBeams = 0x0,
     unlockedCharge = 0x0,
+    maxPowerBombs = 0x0,
+    maxMissiles = 0x0,
     crateriaItems = 0x0,
     brinteriaItems = 0x0,
     brinstarItems2 = 0x0,
@@ -87,11 +89,10 @@ function onTick()
     updateState()
     if not state.started then
         checkStart()
+        return
     end
-    if state.started then
-        checkReset()
-    end
-    checkStage()
+    checkReset()
+    if state.started then checkStage() end
 end
 
 function checkStage()
@@ -404,6 +405,8 @@ function updateState()
     state.unlockedEquipment2 = unlockedEquipment2
     state.unlockedBeams = unlockedBeams
     state.unlockedCharge = unlockedCharge
+    state.maxPowerBombs = maxPowerBombs
+    state.maxMissiles = maxMissiles
     state.crateriaItems = crateriaItems
     state.brinteriaItems = brinteriaItems
     state.brinstarItems2 = brinstarItems2

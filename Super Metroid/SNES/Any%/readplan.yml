@@ -32,8 +32,23 @@ Watches:
     type: "U8"
     bank: "wram"
 
+  - name: "maxMissiles"
+    address: "0x09C8"
+    type: "U8"
+    bank: "wram"
+
   - name: "maxPowerBombs"
     address: "0x9D0"
+    type: "U8"
+    bank: "wram"
+
+  - name: "ceresBosses"
+    address: "0xD82E"
+    type: "U8"
+    bank: "wram"
+
+  - name: "crateriaBosses"
+    address: "0xD828"
     type: "U8"
     bank: "wram"
 
@@ -72,16 +87,41 @@ Watches:
     type: "U16"
     bank: "wram"
 
+  - name: "crateriaItems"
+    address: "0xD870"
+    type: "U8"
+    bank: "wram"
+
   - name: "brinteriaItems"
     address: "0xD871"
     type: "U8"
     bank: "wram"
 
-  - name: "brinteriaItems2"
+  - name: "brinstarItems2"
     address: "0xD872"
     type: "U8"
     bank: "wram"
-    
+
+  - name: "brinstarItems3"
+    address: "0xD873"
+    type: "U8"
+    bank: "wram"
+
+  - name: "brinstarItems4"
+    address: "0xD874"
+    type: "U8"
+    bank: "wram"
+
+  - name: "brinstarItems5"
+    address: "0xD875"
+    type: "U8"
+    bank: "wram"
+
+  - name: "norfairItems1"
+    address: "0xD876"
+    type: "U8"
+    bank: "wram"
+
   - name: "norfairItems2"
     address: "0xD877"
     type: "U8"
@@ -92,8 +132,28 @@ Watches:
     type: "U8"
     bank: "wram"
 
+  - name: "norfairItems4"
+    address: "0xD879"
+    type: "U8"
+    bank: "wram"
+
+  - name: "norfairItems5"
+    address: "0xD87A"
+    type: "U8"
+    bank: "wram"
+
   - name: "wreckedShipItems"
     address: "0xD880"
+    type: "U8"
+    bank: "wram"
+
+  - name: "maridiaItems1"
+    address: "0xD881"
+    type: "U8"
+    bank: "wram"
+
+  - name: "maridiaItems2"
+    address: "0xD882"
     type: "U8"
     bank: "wram"
 

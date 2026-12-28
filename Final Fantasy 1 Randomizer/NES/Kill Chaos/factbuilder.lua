@@ -1,12 +1,13 @@
 addrs = {
-    mainMenu = 0x255,
+    mainMenu = 0xFF,
     outOfBattle = 0x61,
     leavingBattle = 0x63,
     inBattle = 0x68,
     noBattle = 0xFF,
-    chaosFloor = 0x59,
+    chaosFloor = 0x3B,
     chaosFight = 0x7B,
     inBattleMusic = 0x50,
+    chaosMusic = 0x55,
     victoryMusic = 0x53,
 }
 
@@ -23,8 +24,7 @@ function onTick()
     updateState()
     if not state.started then
         checkStart()
-    else -- state.started
-        -- checkReset()
+    else
         checkStage()
     end
 end
@@ -54,9 +54,15 @@ function checkStage()
     if mapID == addrs.chaosFloor
         and enemyGroup == addrs.chaosFight
         and battleMusic == addrs.victoryMusic
-        and battleMusic_last == addrs.inBattleMusic then
+        and (battleMusic_last == addrs.inBattleMusic or battleMusic_last == addrs.chaosMusic) then
         state.started = false
+        split()
     end
+end
+
+-- The NES controller byte uses bit 7 for A and bit 4 for Start.
+local function pressed(mask)
+    return playerInput % (2 * mask) >= mask and playerInput_last % (2 * mask) < mask
 end
 
 function checkStart()
@@ -66,9 +72,9 @@ function checkStart()
     if mapID == addrs.mainMenu
         and battleStatus == addrs.outOfBattle
         and battleStatus_last == addrs.noBattle
-        and (playerInput == (playerInput_last + 80) -- Start pressed
-            or playerInput == (playerInput_last + 10)) then -- A pressed
+        and (pressed(0x80) or pressed(0x10)) then
         state.started = true
+        split()
     end
 end
 

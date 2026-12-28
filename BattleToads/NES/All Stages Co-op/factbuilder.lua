@@ -27,11 +27,10 @@ function onTick()
     updateState()
     if not state.started then
         checkStart()
+        return
     end
-    if state.started then
-        checkReset()
-    end
-    checkStage()
+    checkReset()
+    if state.started then checkStage() end
 end
 
 function checkStage()

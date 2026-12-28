@@ -50,11 +50,10 @@ state = {
 function onTick()
     if not state.started then
         checkStart()
+        return
     end
-    if state.started then
-        checkReset()
-    end
-    checkStage()
+    checkReset()
+    if state.started then checkStage() end
 end
 
 function checkStage()
@@ -162,7 +161,6 @@ function checkReset()
         state.escape = false
         state.completeDungeons = 0
         state.masterSword = false
-        state.collectionComplete = false
         state.aga1Dead = false
         state.aga2Dead = false
         state.ganon_dead = false

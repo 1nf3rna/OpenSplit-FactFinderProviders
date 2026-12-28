@@ -48,11 +48,10 @@ function onTick()
     updateState()
     if not state.started then
         checkStart()
+        return
     end
-    if state.started then
-        checkReset()
-    end
-    checkStage()
+    checkReset()
+    if state.started then checkStage() end
 end
 
 function checkStage()
@@ -92,7 +91,8 @@ function checkStage()
             end
         end
 
-        split()
+        -- Boss stages have their own completion checks above.
+        if substage ~= addrs.BossStage then split() end
     end
 end
 

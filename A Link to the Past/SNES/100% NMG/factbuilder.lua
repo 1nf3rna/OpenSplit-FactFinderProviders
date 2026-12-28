@@ -56,11 +56,10 @@ state = {
 function onTick()
     if not state.started then
         checkStart()
+        return
     end
-    if state.started then
-        checkReset()
-    end
-    checkStage()
+    checkReset()
+    if state.started then checkStage() end
 end
 
 function checkStage()
@@ -190,8 +189,8 @@ function checkStart()
 end
 
 function checkReset()
-    if fileloaded ~= addrs.running
-        and fileloaded_last == addrs.running then
+    if fileLoaded ~= addrs.running
+        and fileLoaded_last == addrs.running then
         reset()
         state.started = false
         state.escape = false

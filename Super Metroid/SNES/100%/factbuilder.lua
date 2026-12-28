@@ -1,24 +1,24 @@
 addrs = {
     OptionsMenu = 0x2,
-    ceresRidley == 0xE0B5,
-    flatRoom == 0xE06B,
-    metroidOne == 0xDAE1,
-    metroidTwo == 0xDB31,
-    metroidThree == 0xDB7D,
-    metroidFour == 0xDBCD,
-    tourianHopper == 0xDC19,
-    seaweedVert == 0xDCFF,
-    bigBoy == 0xDCB1,
-    ceresElevator == 0xDF45,
-    startOfCeresCutscene == 0x20,
-    normalGameplay == 0x8,
-    glassTunnel == 0xCEFB,
-    tunnelBreak == 0xD5,
-    motherBrain == 0xDD58,
-    motherBrainHPP2 == 0x4650,
-    motherBrainHPP3 == 0x8CA0,
-    landingSite == 0x91F8,
-    endShip == 0xAA4F,
+    ceresRidley = 0xE0B5,
+    flatRoom = 0xE06B,
+    metroidOne = 0xDAE1,
+    metroidTwo = 0xDB31,
+    metroidThree = 0xDB7D,
+    metroidFour = 0xDBCD,
+    tourianHopper = 0xDC19,
+    seaweedVert = 0xDCFF,
+    bigBoy = 0xDCB1,
+    ceresElevator = 0xDF45,
+    startOfCeresCutscene = 0x20,
+    normalGameplay = 0x8,
+    glassTunnel = 0xCEFB,
+    tunnelBreak = 0xD5,
+    motherBrain = 0xDD58,
+    motherBrainHPP2 = 0x4650,
+    motherBrainHPP3 = 0x8CA0,
+    landingSite = 0x91F8,
+    endShip = 0xAA4F,
 }
 
 state = {
@@ -39,6 +39,7 @@ state = {
     unlockedEquipment2 = 0x0,
     unlockedBeams = 0x0,
     unlockedCharge = 0x0,
+    maxMissiles = 0x0,
     crateriaItems = 0x0,
     brinteriaItems = 0x0,
     brinstarItems2 = 0x0,
@@ -60,11 +61,10 @@ function onTick()
     updateState()
     if not state.started then
         checkStart()
+        return
     end
-    if state.started then
-        checkReset()
-    end
-    checkStage()
+    checkReset()
+    if state.started then checkStage() end
 end
 
 function checkStage()
@@ -959,6 +959,7 @@ function updateState()
     state.unlockedEquipment2 = unlockedEquipment2
     state.unlockedBeams = unlockedBeams
     state.unlockedCharge = unlockedCharge
+    state.maxMissiles = maxMissiles
     state.crateriaItems = crateriaItems
     state.brinteriaItems = brinteriaItems
     state.brinstarItems2 = brinstarItems2

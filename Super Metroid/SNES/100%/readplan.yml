@@ -1,4 +1,4 @@
-Name: "Super Metroid - Any%"
+Name: "Super Metroid - 100%"
 Platform: "SNES"
 ReadInterval: 8
 Watches:
@@ -29,6 +29,11 @@ Watches:
 
   - name: "unlockedCharge"
     address: "0x9A9"
+    type: "U8"
+    bank: "wram"
+
+  - name: "maxMissiles"
+    address: "0x09C8"
     type: "U8"
     bank: "wram"
 
@@ -72,7 +77,7 @@ Watches:
     type: "U16"
     bank: "wram"
 
-  - name: "ShipAI"
+  - name: "shipAI"
     address: "0xFB2"
     type: "U16"
     bank: "wram"
@@ -141,12 +146,12 @@ Watches:
     address: "0xD881"
     type: "U8"
     bank: "wram"
-    
+
   - name: "maridiaItems2"
     address: "0xD882"
     type: "U8"
     bank: "wram"
-    
+
   - name: "maridiaItems3"
     address: "0xD883"
     type: "U8"

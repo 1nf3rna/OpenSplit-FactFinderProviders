@@ -45,19 +45,18 @@ function onTick()
     updateState()
     if not state.started then
         checkStart()
+        return
     end
-    if state.started then
-        checkReset()
-    end
-    checkStage()
+    checkReset()
+    if state.started then checkStage() end
 end
 
 function checkStage()
     if level == addrs.TimeForChaos
         and world == addrs.Chaos then
         -- check final boss state
-        if BossHP == 0x0
-            and BossHP_last > 0x0 then
+        if bossHP == 0x0
+            and bossHP_last > 0x0 then
             if shopPlayerID == 0x33 then
                 split()
                 return
@@ -149,7 +148,7 @@ function updateState()
     state.world = world
     state.player1input = player1input
     state.player2input = player2input
-    state.BossHP = BossHP
+    state.BossHP = bossHP
     state.exitCount = exitCount
     state.levelComplete = levelComplete
     state.scoreScreen = scoreScreen

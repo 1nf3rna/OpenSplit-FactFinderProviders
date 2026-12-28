@@ -27,11 +27,10 @@ function onTick()
     updateState()
     if not state.started then
         checkStart()
+        return
     end
-    if state.started then
-        checkReset()
-    end
-    checkStage()
+    checkReset()
+    if state.started then checkStage() end
 end
 
 function checkStage()
@@ -44,7 +43,7 @@ function checkStage()
     end
     if level_last == addrs.Cutscene
         and (level == addrs.TurboTunnel
-            or level == addrs.ArcticCaverns
+            or level == addrs.SurfCity
             or level == addrs.KarnathsLair
             or level == addrs.IntruderExcluder
             or level == addrs.TerraTubes

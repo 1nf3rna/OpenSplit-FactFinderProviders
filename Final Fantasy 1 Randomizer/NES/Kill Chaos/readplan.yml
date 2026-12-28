@@ -1,4 +1,4 @@
-Name: "FF1R"
+Name: "Final Fantasy 1 Randomizer - Kill Chaos"
 Platform: "NES"
 ReadInterval: 8
 Watches:
@@ -18,11 +18,11 @@ Watches:
     bank: "ram"
 
   - name: "enemyGroup"
-    address: "0x7B"
+    address: "0x6A" # btlformation
     type: "U8"
     bank: "ram"
 
   - name: "battleMusic"
-    address: "0xBA7"
+    address: "0x4B" # music_track
     type: "U8"
-    bank: "wram"
+    bank: "ram"
